@@ -4,8 +4,9 @@ Jon Lange’s personal portfolio, led by
 [LangSpan](https://langspan.dev/) as the flagship independent product.
 One terminal is the front door: `/about` is already typed, and choosing a skill
 retypes the command before showing its output. `/langspan` introduces the
-current project. Botbench's recorded product tour and a separate historical
-research archive remain available as supporting work.
+current project. LangSpan Skills offers practical methods for the coding agent
+you already use. Botbench’s recorded product tour and a separate historical
+research archive remain available as previous work.
 
 ## Build
 
@@ -35,34 +36,39 @@ duplicated historical record identifiers.
 
 ## Positioning and scope
 
-The personal promise is **“I build AI products and the systems that help teams
-ship them.”** Career context is separate from the independent projects.
+The personal promise is **“I build tools that help people ship reliable software
+with coding agents.”** Career context is separate from the independent projects.
 
-LangSpan leads with **“Run agents in parallel. Build as a team.”** Its brand
-line remains **“Your agents. On the same page.”** The project is the open-source
-coordination layer for parallel agentic development. Worktrees isolate files,
-not intent; the product connects work through relevant briefings, supported
-local edit checks, session-attributed commits and exact-tree integration
-evidence. Opt-in Git metadata provides advisory awareness across machines.
-Compatible parallel work with less repair and manual relay is a hypothesis,
-not a measured claim. Link to the [product story](https://langspan.dev/),
-[semantic example](https://langspan.dev/#why),
-[parallel-work illustration](https://langspan.dev/#scale) and
-[canonical positioning](https://github.com/Langspan/LangSpan.dev/blob/main/docs/positioning.md).
-Version 0.1.0 is released for macOS and Linux, and the walkthrough is an
-authored illustration of the product's real mechanism: for Claude Code and
-Codex in one checkout, the hook refuses an edit that overlaps another session's
-hold, and says why. Its refusal text is quoted from a recorded Codex run in
-LangSpan's evidence. Adapters for Cursor, Gemini CLI and Antigravity are named
-as unverified, as LangSpan's README does.
+LangSpan is **“The shipping layer for AI coding agents.”** It coordinates
+supported edits, keeps commits attributable and checks combined changes before
+they land. Keep these mechanisms separate from unmeasured customer outcomes.
+People set direction and review the result; existing release and deployment
+systems finish delivery. Link to the [product story](https://langspan.dev/),
+[technical guide](https://langspan.dev/technical.html),
+[evidence and limits](https://langspan.dev/#proof),
+[latest stable release](https://github.com/Langspan/LangSpan.dev/releases/latest)
+and [canonical positioning](https://github.com/Langspan/LangSpan.dev/blob/main/docs/positioning.md).
+The release link stays current; recorded examples keep their original versions.
+Host availability is linked to the current product README instead of duplicated.
 
-Botbench remains a supporting project, shown at 0.3.2: its real 25-second demo
-recording (poster, controls, no autoplay), the four shipped team features
-(issue claims, the overlap warning, checking two changes together, paired
-questions) with their "early" caveat, and its own README card as a labelled
-illustration. The recorded tour identifies it as an early, open-source macOS
-product. Its coordination example was recorded with two installations on one
-Mac.
+The walkthrough is an authored illustration of the product's local mechanism:
+for Claude Code and Codex in one checkout, the hook refuses an edit that overlaps
+another session's hold, and says why. Its refusal text is quoted from a recorded
+Codex run in LangSpan's evidence. It is not a throughput or delivery benchmark.
+
+[LangSpan Skills](https://github.com/Langspan/skills#start-in-two-steps) is the other
+current project. It helps people find what makes changes risky or slow and gives
+their existing coding agent a concrete repair to make and verify. It works
+independently of the LangSpan tool. The About and Work views link directly to its
+two-step entry. This site’s navigation commands only open portfolio pages; they
+do not install or execute the collection.
+
+Botbench is previous work; maintenance ended on **5 December 2026**. Its final
+0.3.2 development snapshot is preserved: the real 25-second demo recording
+(poster, controls, no autoplay), the four shipped team features with their early
+caveat, and the labelled README illustration. The recorded tour preserves 0.3.0
+screens, says maintenance has ended, and links to the preserved setup guide.
+The coordination example was recorded with two installations on one Mac.
 
 The work view also links to Botbench’s design system. The lab’s five-day
 feedback schedule is explicitly an illustration, not measured results.
