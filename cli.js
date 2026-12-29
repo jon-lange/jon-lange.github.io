@@ -17,7 +17,8 @@
     var skills = [
       { command: '/about', view: 'about', title: 'About Jon', description: 'Meet the person behind the work', aliases: ['about', 'who is jon', 'who are you', 'whoami', 'hello', 'home', '/home'] },
       { command: '/work', view: 'work', title: 'Selected work', description: 'Explore products, systems, and experiments', aliases: ['work', 'what are you building', 'show me what youre building', 'show me your work', 'projects', 'ls'] },
-      { command: '/langspan', view: 'langspan', title: 'LangSpan', description: 'Explore the shipping layer for AI coding agents', aliases: ['langspan', 'lang span', 'show me langspan', 'open langspan', 'try langspan', 'flagship', 'agent coordination', 'parallel development', 'tour'] },
+      { command: '/clank', view: 'clank', title: 'Clank', description: 'Meet the AI desk robot you build yourself', aliases: ['clank', 'hey clank', 'robot', 'desk robot', 'flagship', 'show me clank'] },
+      { command: '/langspan', view: 'langspan', title: 'LangSpan', description: 'Explore the shipping layer for AI coding agents', aliases: ['langspan', 'lang span', 'show me langspan', 'open langspan', 'try langspan', 'agent coordination', 'parallel development', 'tour'] },
       { command: '/botbench', view: 'botbench', title: 'Botbench', description: 'Explore the preserved coding-agent workbench', aliases: ['botbench', 'show me botbench', 'open botbench', 'try botbench', 'botbench tour'] },
       { command: '/writing', view: 'writing', title: 'Writing', description: 'Open the notebook', aliases: ['writing', 'what are you thinking about', 'notes', 'essay', 'open notebook'] },
       { command: '/lab', view: 'lab', title: 'The lab', description: 'Try a small feedback illustration', aliases: ['lab', 'let me try something', 'experiments', 'feedback', 'show me the lab'] },
@@ -34,23 +35,8 @@
     var navigating = false;
     var duckIndex = 0;
     var homeTitle = document.title;
-    var flowTimers = [];
     var stageRequested = false;
     var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-    // The About illustration highlights each step once, then rests with all
-    // three visible. Under reduced motion it starts at rest.
-    function playFlow() {
-      flowTimers.forEach(function (timer) { window.clearTimeout(timer); });
-      flowTimers = [];
-      var flow = result.querySelector('[data-flow]');
-      if (!flow || reducedMotion.matches) return;
-      [1, 2, 3].forEach(function (step, index) {
-        if (index === 0) flow.dataset.flowActive = '1';
-        else flowTimers.push(window.setTimeout(function () { flow.dataset.flowActive = String(step); }, index * 1200));
-      });
-      flowTimers.push(window.setTimeout(function () { flow.dataset.flowActive = 'done'; }, 3 * 1200));
-    }
 
     // The Stageshow bundle is loaded only when the LangSpan view first opens.
     function loadStage() {
@@ -163,7 +149,6 @@
       setBusy(false);
       updateCurrentControls();
       if (skill.view === 'lab') initializeLab();
-      if (skill.view === 'about') playFlow();
       if (skill.view === 'langspan') loadStage();
       if (skill.view === 'duck') {
         var question = result.querySelector('#duck-question');
@@ -201,7 +186,7 @@
       if (!filteredSkills.length) {
         var empty = document.createElement('p');
         empty.className = 'skill-empty';
-        empty.textContent = 'No matching skills. Try a name like LangSpan, writing, or lab.';
+        empty.textContent = 'No matching skills. Try a name like Clank, writing, or lab.';
         options.appendChild(empty);
       }
     }
@@ -361,7 +346,7 @@
         event.preventDefault();
         var exact = findSkill(search.value);
         if (exact || filteredSkills[0]) selectSkill(exact || filteredSkills[0], 'keyboard');
-        else status.textContent = 'No matching skills. Try LangSpan, writing, or lab.';
+        else status.textContent = 'No matching skills. Try Clank, writing, or lab.';
       }
     });
     document.addEventListener('click', function (event) {

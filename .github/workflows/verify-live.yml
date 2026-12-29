@@ -31,7 +31,8 @@ jobs:
           grep -Fq 'LangSpan is available for macOS and Linux.' /tmp/home.html
           grep -Fq 'https://github.com/Langspan/skills#start-in-two-steps' /tmp/home.html
           grep -Fq 'Maintenance ended · 5 December 2026.' /tmp/home.html
-          grep -Fq 'data-flow' /tmp/home.html
+          grep -Fq 'https://github.com/jon-lange/clank-bot' /tmp/home.html
+          grep -Fq 'assets/clank.mp4' /tmp/home.html
           grep -Fq 'href="#contact"' /tmp/home.html
           curl -fsSL --retry 6 --retry-delay 5 --retry-all-errors "$root/assets/langspan-stage.js" -o /tmp/stage.js
           test "$(wc -c < /tmp/stage.js)" -gt 100000

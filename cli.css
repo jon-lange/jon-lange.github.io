@@ -122,30 +122,6 @@ h1{font-size:clamp(2.15rem,4vw,3rem)}
 .about-details[open] summary::before{content:'−'}
 .about-details>div{padding:20px 0 4px 20px;border-left:1px solid var(--line)}
 
-/* About illustration: three labelled steps, each highlighted once in turn. */
-.flow{min-width:0;margin:0;border:1px solid var(--line);border-radius:12px;background:var(--sunken);overflow:hidden}
-.flow-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 24px;border-bottom:1px solid var(--line);font-weight:600;font-size:.9375rem}
-.flow-tag{color:var(--dim);font:500 .75rem/1.5 var(--mono);letter-spacing:.04em}
-.flow-steps{margin:0;padding:8px 0;list-style:none}
-.flow-step{position:relative;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:16px 24px;transition:opacity 240ms var(--ease)}
-.flow-num{display:grid;place-items:center;width:40px;height:28px;border:1px solid var(--line);border-radius:6px;color:var(--accent);font:500 .8125rem/1 var(--mono);transition:background-color 240ms var(--ease),color 240ms var(--ease),border-color 240ms var(--ease)}
-.flow-copy{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0}
-.flow-copy strong{font-size:1.0625rem;font-weight:600;line-height:1.35;letter-spacing:-.01em}
-.flow-chip{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 8px;max-width:100%;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface);font-size:.875rem}
-.flow-chip code{color:var(--accent);font-size:.8125rem;overflow-wrap:anywhere}
-.flow-dot{display:inline-block;width:8px;height:8px;border-radius:50%}
-.flow-dot-a{background:var(--accent)}
-.flow-dot-b{background:var(--ok)}
-.flow-note{color:var(--muted);font-size:.875rem;line-height:1.5}
-.flow-quote{display:block;max-width:100%;padding:10px 12px;border:1px solid color-mix(in srgb,var(--warn) 50%,var(--line));border-radius:8px;background:var(--warn-wash);color:var(--text);font-size:.8125rem;line-height:1.55}
-.flow-step-refused .flow-num{color:var(--warn)}
-.flow-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:14px 24px;border-top:1px solid var(--line);color:var(--dim);font-size:.8125rem}
-.flow-foot a{display:inline-flex;align-items:center;gap:6px;min-height:32px;color:var(--accent);font-weight:500;font-size:.875rem}
-.flow[data-flow-active] .flow-step{opacity:.66}
-.flow[data-flow-active="1"] [data-flow-step="1"],.flow[data-flow-active="2"] [data-flow-step="2"],.flow[data-flow-active="3"] [data-flow-step="3"],.flow[data-flow-active=done] .flow-step{opacity:1}
-.flow[data-flow-active="1"] [data-flow-step="1"] .flow-num,.flow[data-flow-active="3"] [data-flow-step="3"] .flow-num{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-.flow[data-flow-active="2"] [data-flow-step="2"] .flow-num{background:var(--warn);border-color:var(--warn);color:var(--surface)}
-
 /* Work */
 .project-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:32px}
 .project-item{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:center;min-height:190px;padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--panel);text-align:left}
@@ -160,8 +136,7 @@ h1{font-size:clamp(2.15rem,4vw,3rem)}
 .project-item>code,.project-action{grid-column:2;justify-self:start;color:var(--accent);font-size:.8125rem}
 .project-action{font-size:.875rem}
 .project-flagship{grid-column:1/-1;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);padding:22px;min-height:0}
-.project-flagship .project-media{width:100%;height:auto;aspect-ratio:1300/360;background:none}
-.project-flagship .project-media img{object-fit:contain}
+.project-flagship .project-media{width:100%;height:auto;aspect-ratio:16/9;background:none}
 .project-flagship>code{grid-column:2}
 .lab-thumbnail{display:flex;align-items:flex-end;justify-content:center;gap:8px;padding:20px;border:1px solid var(--line);background:var(--accent-wash)}
 .lab-thumbnail i{width:10px;height:22px;border:1px solid var(--accent)}
@@ -175,6 +150,9 @@ h1{font-size:clamp(2.15rem,4vw,3rem)}
 .langspan-afterword{max-width:790px;margin:32px 0 24px}
 .langspan-afterword p{font-size:.98rem;line-height:1.65}
 .product-video{margin:24px 0 0}
+.product-video+.feature-list{margin-top:24px}
+.hero-video{min-width:0;margin:0}
+.product-video video[height="720"]{aspect-ratio:16/9}
 .product-video video{width:100%;height:auto;aspect-ratio:1440/900;border:1px solid var(--line);border-radius:12px;background:var(--sunken)}
 .product-video figcaption{margin-top:10px;color:var(--dim);font-size:.8125rem;line-height:1.6}
 .feature-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
@@ -250,7 +228,7 @@ h1{font-size:clamp(2.15rem,4vw,3rem)}
   .theme-toggle:hover,.skill-trigger:hover{color:var(--text)}
   .quick-nav a:not(.is-active):hover{background:var(--hover);color:var(--text)}
   .current-build:hover,.help-grid a:hover{border-color:var(--accent);background:var(--accent-wash)}
-  .flow-foot a:hover,.text-link:hover,.inline-link:hover{border-color:var(--accent);text-decoration:underline}
+  .text-link:hover,.inline-link:hover{border-color:var(--accent);text-decoration:underline}
   .button.secondary:hover,.lab-links a:hover{background:var(--hover);border-color:var(--dim)}
   .button.primary:hover{background:color-mix(in srgb,var(--accent) 88%,var(--text))}
   .project-item:hover,.tour-paths a:hover{border-color:var(--accent)}
@@ -269,7 +247,6 @@ h1{font-size:clamp(2.15rem,4vw,3rem)}
 /* Wide screens stacking the About columns */
 @media(max-width:1170px){
   .identity{grid-template-columns:minmax(0,1fr);gap:32px;min-height:0}
-  .flow{max-width:760px}
   .identity h1{font-size:clamp(3.8rem,8vw,6.4rem)}
   .quick-nav-shortcut{display:none}
 }
@@ -314,9 +291,6 @@ h1{font-size:clamp(2.15rem,4vw,3rem)}
   .current-build code{display:none}
   .contact-actions .button.primary{flex:1 1 100%}
   .contact-actions .button.secondary{flex:1}
-  .flow-head,.flow-step,.flow-foot{padding-inline:16px}
-  .flow-step{grid-template-columns:36px minmax(0,1fr);gap:10px}
-  .flow-num{width:36px}
   .view-lead{margin-block:16px 20px;font-size:1.2rem}
   .view-heading-row{flex-direction:column;align-items:flex-start;gap:16px}
   .project-item{grid-template-columns:96px minmax(0,1fr);gap:12px;padding:12px}

@@ -25,7 +25,7 @@ review to the change and report only checks actually performed.
 ## Identity and content
 
 Preserve the terminal concept, charcoal/lilac identity and available light theme.
-Keep `/about` as the default personal front door and LangSpan as the flagship.
+Keep `/about` as the default personal front door and Clank as the flagship.
 Use LangSpan's approved icon assets without redrawing them.
 Retain the career context and other independent work.
 Keep authored illustrations and historical experiments accurately qualified.
