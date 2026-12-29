@@ -16,7 +16,7 @@ const watch = (page, name) => {
   page.on('console', (m) => { if (m.type() === 'error') errors.push(name + ' console: ' + m.text()); });
   page.on('response', (r) => { if (r.status() >= 400) errors.push(name + ' HTTP ' + r.status() + ' ' + r.url()); });
 };
-const routes = ['work', 'langspan', 'botbench', 'writing', 'lab', 'contact', 'help', 'duck'];
+const routes = ['work', 'clank', 'langspan', 'botbench', 'writing', 'lab', 'contact', 'help', 'duck'];
 
 for (const spec of [{ name: 'desktop', width: 1440, height: 900 }, { name: 'mobile', width: 390, height: 844 }, { name: 'compact', width: 358, height: 760 }]) {
   for (const scheme of ['dark', 'light']) {
@@ -29,6 +29,7 @@ for (const spec of [{ name: 'desktop', width: 1440, height: 900 }, { name: 'mobi
     assert.equal(await page.locator('script[src*="langspan-stage"]').count(), 0, 'Stageshow is not loaded on /about');
     assert.ok(await page.locator('.quick-nav a[href="#contact"]').isVisible(), 'Contact visible in the nav');
     assert.ok(await page.locator('.contact-actions a[href*="linkedin"]').isVisible(), 'contact action on /about');
+    assert.ok(await page.locator('.contact-actions a[href*="clank-bot"]').isVisible(), 'Clank action on /about');
     await page.screenshot({ path: shot(`${spec.name}-${scheme}-about`), fullPage: true });
     for (const route of routes) {
       await page.goto(base + '/#' + route, { waitUntil: 'networkidle' });
@@ -102,7 +103,6 @@ for (const spec of [{ name: 'desktop', width: 1280, height: 900 }, { name: 'comp
   assert.equal(await page.getByRole('button', { name: 'Pause', exact: true }).count(), 0);
   await page.goto(base + '/', { waitUntil: 'networkidle' });
   await page.waitForTimeout(1500);
-  assert.equal(await page.locator('[data-flow-active]').count(), 0, 'About illustration rests under reduced motion');
   await page.screenshot({ path: shot('reduced-motion-about'), fullPage: true });
   await page.close();
 }

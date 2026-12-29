@@ -1,10 +1,10 @@
 # jon-lange.github.io
 
 Jon Lange’s personal portfolio, led by
-[LangSpan](https://langspan.dev/) as the flagship independent product.
+[Clank](https://github.com/jon-lange/clank-bot), the AI desk robot you build yourself.
 One terminal is the front door: `/about` is already typed, and choosing a skill
-retypes the command before showing its output. `/langspan` introduces the
-current project. LangSpan Skills offers practical methods for the coding agent
+retypes the command before showing its output. `/clank` introduces the
+flagship project and `/langspan` the developer tool. LangSpan Skills offers practical methods for the coding agent
 you already use. Botbench’s recorded product tour and a separate historical
 research archive remain available as previous work.
 
@@ -36,8 +36,9 @@ duplicated historical record identifiers.
 
 ## Positioning and scope
 
-The personal promise is **“I build tools that help people ship reliable software
-with coding agents.”** Career context is separate from the independent projects.
+The front page leads with **“I'm building Clank, the AI desk robot you build
+yourself.”** Clank’s wording follows his own
+[README](https://github.com/jon-lange/clank-bot#readme). Career context is separate from the independent projects.
 
 LangSpan is **“The shipping layer for AI coding agents.”** It coordinates
 supported edits, keeps commits attributable and checks combined changes before
@@ -81,13 +82,13 @@ presented as validation of Botbench, prevalence data, or universal AI rules.
   so they open in a new tab and can be copied; JavaScript intercepts a plain
   click to retype the command. Without JavaScript, `build.py` renders every
   view into a `<noscript>` block and each link shows its view by `:target`.
-  On phones the bar keeps About, Work, LangSpan and Contact, with More for the
+  On phones the bar keeps About, Work, Clank and Contact, with More for the
   rest.
 - **Theme:** follows the operating system until the visitor chooses; the
   choice is stored in `localStorage` (`jl-theme`) and set before first paint
   on the homepage, the tour and the archive. Switching never animates colour.
 - **Skill picker:** click the pretyped command or use `/` or Command/Ctrl+K.
-  The native dialog offers `/about`, `/work`, `/langspan`, `/botbench`, `/writing`, `/lab`,
+  The native dialog offers `/about`, `/work`, `/clank`, `/langspan`, `/botbench`, `/writing`, `/lab`,
   `/contact`, and `/duck`; `/help` explains the paths. Search, Tab, and Enter
   work from the keyboard. Escape dismisses the picker and restores focus.
   On narrow screens, opening it does not immediately summon the soft keyboard.
@@ -95,7 +96,10 @@ presented as validation of Botbench, prevalence data, or universal AI rules.
   Direct hash links and browser history work. The terminal does not execute
   shell commands or call an AI model. About content and ordinary fallback
   links are present in the delivered HTML.
-- **LangSpan:** the About action and first Work card open `/langspan`; the
+- **Clank:** the About action and first Work card open `/clank`. The film
+  (`assets/clank.mp4`) is a copy from the Clank repository, loads only when
+  played, and never starts by itself. Copy it again when it changes there.
+- **LangSpan:** its Work card opens `/langspan`; the
   shareable route is `#langspan`. The Stageshow bundle
   (`assets/langspan-stage.{js,css}`) is loaded only when that view first opens;
   until then, and without JavaScript, LangSpan's own still card is shown. The
@@ -110,12 +114,10 @@ presented as validation of Botbench, prevalence data, or universal AI rules.
   stored data, or external actions are involved.
 - **Archive:** every historical record uses native `details` and `summary`
   elements. It requires no JavaScript and links directly to the source results.
-- **Motion:** two moments, both finite. On `/about` the three-step LangSpan
-  illustration highlights each step once (about 3.6 s) and rests with all
-  three visible. The LangSpan scene plays once when in view (about 7 s),
+- **Motion:** one finite moment. The LangSpan scene plays once when in view (about 7 s),
   pauses offscreen, has Pause/Play and Replay, and rests on its final frame.
   Beats use transform and opacity, 240 to 320 ms, `cubic-bezier(.2,0,0,1)`.
-  Under reduced motion both show their final frame, and the command animation
+  Under reduced motion it shows its final frame, and the command animation
   and tour transitions are off. Focus indicators, semantic landmarks, and skip links
   remain available throughout.
 
@@ -128,8 +130,8 @@ Git blob identities and file SHA-256 hashes are recorded in
 LangSpan's two theme-specific icons and workflow illustration are also copied
 unchanged from the public website, with source identities and hashes in the
 same provenance file. The icons come from the supplied brand kit. The
-illustration is labelled and is not a product screenshot. The current-build
-action switches the approved icon with the homepage's light/dark theme.
+illustration is labelled and is not a product screenshot. The LangSpan
+card switches the approved icon with the homepage's light/dark theme.
 
 | Local image | Source repository path |
 |---|---|
@@ -170,7 +172,7 @@ commits, Git blob identities and SHA-256 hashes are in `assets/provenance.json`.
 The product tour uses `assets/botbench-favicon.svg`, copied unchanged from
 [`botbenchhq/botbench:web/src/brand/favicon.svg`](https://github.com/botbenchhq/botbench/blob/ff02c33ad152ddfe113236e87ee10449b793ea6f/web/src/brand/favicon.svg)
 (Git blob `8fc7019e6aa69342139eb1ed1ceda24cc851034d`). The Botbench tour retains
-its Shared Seam mark. The About action uses LangSpan's approved icon instead.
+its Shared Seam mark. The About action uses `assets/clank-icon.svg`, a small drawing of Clank’s face.
 Recorded screenshots remain unchanged.
 
 Images, scripts, and stylesheets are
@@ -248,11 +250,6 @@ Codex's overlapping edit is refused by the hook with LangSpan's own wording,
 Codex chooses `tests/session.test.ts`, and both continue. Its colours are the
 site's tokens, so it follows the theme. Upstream defaults are overridden here:
 no overshoot, beats at or under 450 ms, visible Pause/Play and Replay.
-
-The `/about` illustration is plain HTML and CSS in the page, applying the
-[Living Canvas](https://github.com/shouvik12/living-canvas/blob/14a4a4f160d951d9745090a8c7f4822edd32bb18/SKILL.md)
-method (labelled stages that pass the still-frame test, each highlighted in
-turn, every stage visible under reduced motion) without a loop.
 
 The [motion build workflow](.github/workflows/build-motion.yml) fetches the kit,
 compiles `assets/langspan-stage.{js,css}`, checks generator parity and runs
